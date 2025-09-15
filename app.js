@@ -1,8 +1,8 @@
-const express = require("express");
-const app = express();
-const PORT = 8081;
+const express = require("express"); // Importa a biblioteca Express, que cria o servidor web.
+const app = express(); // Cria uma instância do aplicativo Express.
+const PORT = 8081; // Define a porta em que o servidor irá rodar.
 
-app.use(express.json());
+app.use(express.json()); // Esse middleware permite que a gente receba dados em JSON no body das requisições.
 
 app.post("/alunos/notas", (req, res) => {
     try {
@@ -11,16 +11,16 @@ app.post("/alunos/notas", (req, res) => {
         let soma = 0;
         let situacao;
 
-        notas.forEach(nota => {
+        notas.forEach(nota => { //Realiza a soma para todas as notas.
             soma += nota;
         });
 
-        let media = soma / notas.length;
+        let media = soma / notas.length; //Tira a média das somas.
 
-        situacao = media >= 6 ? "APROVADO" : "REPROVADO"
+        situacao = media >= 6 ? "APROVADO" : "REPROVADO" //
 
 
-        res.status(200).json({
+        res.status(200).json({ //Printa o valor JSON na tela.
             nome,
             media,
             situacao
@@ -32,6 +32,7 @@ app.post("/alunos/notas", (req, res) => {
     }
 });
 
+// Por último, inicia o servidor na porta definida.
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
