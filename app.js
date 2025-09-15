@@ -4,30 +4,24 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post("/alunos/notas", (req, res) => {
+app.post("/soma", (req, res) => {
     try {
-        const nome = req.body.aluno.nome;
-        const notas = req.body.aluno.notas;
-        let soma = 0;
-        let situacao;
+        const numeros = req.body.numeros;
+        for (const numeroAtual of numeros) {
+            if (isNaN(numeroAtual)) {
+                return res.status(400).json({ message: "Existem argumentos inválidos dentro do vetor." });
+            }
+        }
 
-        notas.forEach(nota => {
-            soma += nota;
-        });
+        const somaTotal = numeros.reduce((acumulador, numeroAtual) => {
+            return acumulador + numeroAtual;
+        }, 0);
 
-        let media = soma / notas.length;
-
-        situacao = media >= 6 ? "APROVADO" : "REPROVADO"
-
-        res.status(200).json({ 
-            nome, 
-            media, 
-            situacao 
-        });
+        res.status(200).json({message: `A soma realizada pelo código resultou em ${somaTotal}`})
 
     } catch (error) {
         console.error("Erro interno do servidor:", error);
-        res.status(500).json({ message: "Erro interno do servidor ao verificar as notas." });
+        res.status(500).json({ message: "Erro interno do servidor ao realizar as somas." });
     }
 });
 
