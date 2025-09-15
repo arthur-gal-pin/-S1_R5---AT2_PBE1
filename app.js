@@ -7,17 +7,19 @@ app.use(express.json());
 app.post("/soma", (req, res) => {
     try {
         const numeros = req.body.numeros;
-        for (const numeroAtual of numeros) {
-            if (isNaN(numeroAtual)) {
-                return res.status(400).json({ message: "Existem argumentos inválidos dentro do vetor." });
-            }
-        }
+        let erros = [];
 
         const somaTotal = numeros.reduce((acumulador, numeroAtual) => {
-            return acumulador + numeroAtual;
+            if (isNaN(numeroAtual)) {
+                erros.push(numeroAtual);
+                return acumulador;
+            } else {
+                return acumulador + parseFloat(numeroAtual);
+            }
         }, 0);
+        let mensagemErro = erros.length === 0 ? "Não foi encontrado nenhum erro em seu input." : `Foram encontrados os seguintes erros em seu input ${erros.join(", ")}`;
 
-        res.status(200).json({message: `A soma realizada pelo código resultou em ${somaTotal}`})
+        res.status(200).json({ message: `A soma realizada pelo código resultou em ${somaTotal}. ${mensagemErro}` })
 
     } catch (error) {
         console.error("Erro interno do servidor:", error);
