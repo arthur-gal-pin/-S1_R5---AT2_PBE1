@@ -17,16 +17,13 @@ app.post("/alunos/notas", (req, res) => {
 
         let media = soma / notas.length;
 
-        if (media >= 6) {
-            situacao = "APROVADO";
-        } else {
-            situacao = "REPROVADO";
-        }
+        situacao = media >= 6 ? "APROVADO" : "REPROVADO"
 
-        res.status(200).json({ 
-            nome, 
-            media, 
-            situacao 
+
+        res.status(200).json({
+            nome,
+            media,
+            situacao
         });
 
     } catch (error) {
